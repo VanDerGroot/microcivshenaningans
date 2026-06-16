@@ -7,14 +7,45 @@ The current live save is backed up automatically before replacement.
 
 ## Running
 
+Run the app with standard .NET tools:
+
 ```bash
-./run.sh
+dotnet run --project MicroCivShenanigans.csproj
 ```
 
-You can also point it at a specific directory:
+If you want to pass a save directory explicitly, add it after `--`:
 
 ```bash
-./run.sh /path/to/save/location
+dotnet run --project MicroCivShenanigans.csproj -- /path/to/save/location
+```
+
+## Install
+
+For a simple local install, run the helper for your platform:
+
+```bash
+./install.sh
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+By default, the scripts publish to a user-owned folder and build an app named `mcivs`:
+
+- Linux: `~/.local/share/mcivs`
+- Windows: `%LOCALAPPDATA%\Programs\mcivs`
+
+Add that folder to your `PATH`, then run `mcivs`.
+
+If you want a different install location, pass it to the script:
+
+```bash
+./install.sh /path/to/mcivs
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -InstallDir C:\path\to\mcivs
 ```
 
 ## Save location search
@@ -30,6 +61,5 @@ If more than one usable save location is found, the app asks which one to use.
 
 ## Notes
 
-- The launcher builds with `dotnet build` only when the source files are newer than the last compiled binary.
-- Compilation is forced to a single MSBuild node because the VS Code host has been flaky with parallel builds.
+- You can build the project with `dotnet build` and run it with `dotnet run`.
 - Local save data in `Saves/` is ignored by Git so personal game files do not get uploaded by accident.

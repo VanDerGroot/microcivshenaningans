@@ -7,7 +7,7 @@ public sealed class SaveManagerTui
     {
         if (Console.IsInputRedirected || Console.IsOutputRedirected)
         {
-            Console.Error.WriteLine("This tool needs an interactive terminal. Run it from the launcher in a TTY.");
+            Console.Error.WriteLine("This tool needs an interactive terminal. Run it from a terminal session.");
             return 1;
         }
 
