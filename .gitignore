@@ -1,0 +1,10 @@
+bin/
+obj/
+.work/
+Saves/
+.DS_Store
+Thumbs.db
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
