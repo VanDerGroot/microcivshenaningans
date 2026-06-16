@@ -61,5 +61,6 @@ If more than one usable save location is found, the app asks which one to use.
 
 ## Notes
 
+- This project was vibecoded with AI assistance, so please review the source before running it and especially before pointing it at saves you care about.
 - You can build the project with `dotnet build` and run it with `dotnet run`.
 - Local save data in `Saves/` is ignored by Git so personal game files do not get uploaded by accident.
